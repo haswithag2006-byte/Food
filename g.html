@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Online Food Ordering</title>
+  <style>
+    /* ---------- Body ---------- */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #FFDAB9; /* soft peach background */
+      margin: 0;
+      padding: 0;
+      color: #333;
+      min-height: 100vh;
+    }
+
+    /* ---------- Heading ---------- */
+    h1 {
+      text-align: center;
+      padding: 30px;
+      color: #FF6347; /* coral heading */
+      text-shadow: 1px 1px #ffffff50;
+      font-size: 36px;
+    }
+
+    /* ---------- Menu Layout ---------- */
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 0 20px 50px 20px;
+    }
+
+    /* ---------- Card Styles ---------- */
+    .card {
+      border-radius: 20px;
+      width: 180px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.4s ease, box-shadow 0.4s ease, filter 0.4s ease;
+      cursor: pointer;
+      color: #fff;
+      font-weight: bold;
+      filter: brightness(1);
+    }
+
+    /* ---------- Card Hover Animation ---------- */
+    .card:hover {
+      transform: translateY(-10px) scale(1.05) rotateZ(1deg);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+      filter: brightness(1.1);
+    }
+
+    /* ---------- Vibrant Item Colors ---------- */
+    .pizza { background-color: #007BA7; }      /* cobalt */
+    .burger { background-color: #00FF7F; color: #333; } /* grass green */
+    .sandwich { background-color: #FF00FF; }   /* hot pink */
+    .coke { background-color: #8E4585; }       /* plum */
+    .fries { background-color: #FFD700; color: #333; } /* yellow */
+    .salad { background-color: #50C878; color: #333; } /* emerald green */
+    .icecream { background-color: #FF4500; }   /* orange-red */
+    .hotdog { background-color: #FF6347; }     /* tomato red */
+    .soup { background-color: #FF69B4; }       /* pinkish */
+    .cake { background-color: #BA55D3; }       /* medium orchid */
+    .coffee { background-color: #8B4513; }     /* saddle brown */
+    .juice { background-color: #FF8C00; }      /* dark orange */
+
+    .card h3 {
+      margin: 10px 0;
+      font-size: 20px;
+    }
+
+    .card p {
+      margin: 5px 0 10px 0;
+      font-size: 16px;
+    }
+
+    .card input[type="number"] {
+      width: 50px;
+      padding: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .card input[type="checkbox"] {
+      transform: scale(1.3);
+      cursor: pointer;
+    }
+
+    /* ---------- Button ---------- */
+    button {
+      display: block;
+      margin: 30px auto;
+      padding: 15px 35px;
+      font-size: 18px;
+      border-radius: 12px;
+      border: none;
+      background-color: #FF6347; /* coral button */
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #FF4500; /* darker coral hover */
+      transform: scale(1.05);
+    }
+
+    /* ---------- Bill Section ---------- */
+    #bill {
+      width: 90%;
+      max-width: 650px;
+      margin: 30px auto 50px auto;
+      background-color: #ffffffdd; /* translucent white */
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      font-size: 16px;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    #bill table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    #bill th, #bill td {
+      padding: 10px;
+      text-align: center;
+      border: 1px solid #ccc;
+    }
+
+    #bill th {
+      background-color: #FF6347;
+      color: #fff;
+    }
+
+    #bill tr:hover {
+      background-color: #FF4500;
+      color: #fff;
+    }
+
+    @media(max-width: 650px) {
+      .menu { flex-direction: column; align-items: center; }
+      .card { width: 90%; }
+    }
+  </style>
+</head>
+<body>
+
+<h1>Online Food Ordering</h1>
+
+<div class="menu">
+  <div class="card pizza">
+    <h3>Pizza</h3>
+    <p>₹150</p>
+    Qty: <input type="number" class="qty" value="1" min="1"><br>
+    <input type="checkbox" class="food" value="Pizza,150"> Select
+  </div>
+
+  <div class="card burger">
+    <h3>Burger</h3>
+    <p>₹80</p>
+    Qty: <input type="number" class="qty" value="1" min="1"><br>
+    <input type="checkbox" class="food" value="Burger,80"> Select
+  </div>
+
+  <div class="card sandwich">
+    <h3>Sandwich</h3>
+    <p>₹70</p>
+    Qty: <input type="number" class="qty" value="1" min="1"><br>
+    <input type="checkbox" class="food" value="Sandwich,70"> Select
+  </div>
+
+  <div class="card coke">
+    <h3>Coke</h3>
+    <p>₹40</p>
+    Qty: <input type="number" class="qty" value="1" min="1"><br>
+    <input type="checkbox" class="food" value="Coke,40"> Select
+  </div>
+
+  <div class="card fries">
+    <h3>Fries</h3>
+    <p>₹60</p>
+    Qty: <input type="number" class="qty" value="1" min="1"><br>
+    <input type="checkbox" class="food" value="Fries,60"> Select
+  </div>
+
+  <div class="card salad">
+    <h3>Salad</h3>
+    <p>₹90</p>
+    Qty: <input type="number" class="qty" value="1" min="1"><br>
+    <input type="checkbox" class="food" value="Salad,90"> Select
+  </div>
+
+  <div class="card icecream">
+    <h3>Ice Cream</h3>
+    <p>₹50</p>
+    Qty: <input type="number" class="qty" value="1" min="1"><br>
+    <input type="checkbox" class="food" value="Ice Cream,50"> Select
+  </div>
+
+  <div class="card hotdog">
+    <h3>Hotdog</h3>
+    <p>₹70</p>
+    Qty: <input type="number" class="qty" value="1" min="1"><br>
+    <input type="checkbox" class="food" value="Hotdog,70"> Select
+  </div>
+
+  <div class="card soup">
+    <h3>Soup</h3>
+    <p>₹60</p>
+    Qty: <input type="number" class="qty" value="1" min="1"><br>
+    <input type="checkbox" class="food" value="Soup,60"> Select
+  </div>
+
+  <div class="card cake">
+    <h3>Cake</h3>
+    <p>₹120</p>
+    Qty: <input type="number" class="qty" value="1" min="1"><br>
+    <input type="checkbox" class="food" value="Cake,120"> Select
+  </div>
+
+  <div class="card coffee">
+    <h3>Coffee</h3>
+    <p>₹50</p>
+    Qty: <input type="number" class="qty" value="1" min="1"><br>
+    <input type="checkbox" class="food" value="Coffee,50"> Select
+  </div>
+
+  <div class="card juice">
+    <h3>Juice</h3>
+    <p>₹70</p>
+    Qty: <input type="number" class="qty" value="1" min="1"><br>
+    <input type="checkbox" class="food" value="Juice,70"> Select
+  </div>
+</div>
+
+<button onclick="calculateBill()">Place Order</button>
+
+<div id="bill"></div>
+
+<script>
+function calculateBill() {
+  const cards = document.querySelectorAll('.card');
+  let total = 0;
+  let billHTML = '<h2>Bill Details:</h2><table><tr><th>Item</th><th>Qty</th><th>Price</th></tr>';
+
+  cards.forEach(card => {
+    const checkbox = card.querySelector('.food');
+    const qtyInput = card.querySelector('.qty');
+    if (checkbox.checked) {
+      const [name, price] = checkbox.value.split(",");
+      const qty = parseInt(qtyInput.value);
+      const itemTotal = parseInt(price) * qty;
+      total += itemTotal;
+      billHTML += `<tr><td>${name}</td><td>${qty}</td><td>₹${itemTotal}</td></tr>`;
+    }
+  });
+
+  billHTML += `<tr><th colspan="2">Total</th><th>₹${total}</th></tr></table>`;
+  document.getElementById('bill').innerHTML = billHTML;
+}
+</script>
+
+</body>
+</html>
