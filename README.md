@@ -1,1 +1,1 @@
-my first repository
+MY FIRST PROJECT ✨
